@@ -2686,6 +2686,11 @@ html:is(:lang(en), :lang(zh)) .poster-hero h1 {
   padding-inline: calc(var(--space-lg) + var(--slant));
 }
 
+/* The slab clip would also clip the global focus ring. */
+.button:focus-visible {
+  clip-path: none;
+}
+
 .button-primary {
   background: var(--color-accent);
 }

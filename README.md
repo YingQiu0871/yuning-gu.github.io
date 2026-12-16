@@ -11,13 +11,13 @@ The blog is a **separate site** at [blog.yingqiu.me](https://blog.yingqiu.me)
 - `src/components/home` — homepage sections
 - `src/components/layout` — navigation, theme, and site frame
 - `src/app/[lang]` — English and Chinese routes
-- `src/app/globals.css` — responsive visual system and light/dark themes
+- `src/app/globals.css` — responsive poster visual system and global styles
 - `deploy/` — Caddyfile (both sites), one-shot server setup script, Docker alternative, and the deployment guide
 
 ## Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -30,6 +30,10 @@ npm run build
 The static site is generated in `out/`. Pushes to `main` build in GitHub Actions and
 rsync `out/` to the server — see [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
 and [`deploy/DEPLOY.md`](deploy/DEPLOY.md).
+
+To preview the exported site locally, run `npm start` after a build. It serves `out/`
+at http://localhost:3000 via the pinned `serve` dev dependency (installed by `npm ci`;
+nothing is fetched from the registry at start).
 
 ## Site URL
 

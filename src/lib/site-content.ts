@@ -383,6 +383,17 @@ export const publicationNotes: Record<string, string> = {
   'Co-first author': '共同第一作者',
 };
 
+export const publicationTypeLabels = {
+  en: {
+    'Journal article': 'Journal article',
+    'Conference paper': 'Conference paper',
+  },
+  zh: {
+    'Journal article': '期刊论文',
+    'Conference paper': '会议论文',
+  },
+} satisfies Record<Locale, Record<Publication['type'], string>>;
+
 export const projects = {
   en: [
     {
@@ -484,8 +495,6 @@ export const pageLabels = {
     publications: 'Publications',
     research: 'Research',
     contact: 'Contact',
-    journalArticles: 'Journal articles',
-    conferencePapers: 'Conference papers',
     doi: 'Open DOI',
     supervisor: 'Supervisor',
     email: 'Academic email',
@@ -502,8 +511,6 @@ export const pageLabels = {
     publications: '发表论文',
     research: '研究方向',
     contact: '联系方式',
-    journalArticles: '期刊论文',
-    conferencePapers: '会议论文',
     doi: '打开 DOI',
     supervisor: '导师',
     email: '机构邮箱',
