@@ -18,8 +18,13 @@ export default function SiteHeader({ lang }: { lang: Locale }) {
     return () => window.removeEventListener('keydown', closeOnEscape);
   }, []);
 
+  const activePath = pathname.replace(/\/+$/, '') || '/';
+  const currentPath = activePath === '/' && lang === 'en' ? '/en' : activePath;
+  const isActive = (href: string) =>
+    currentPath === href || (href !== `/${lang}` && currentPath.startsWith(`${href}/`));
+
   const switchLanguage = (nextLang: Locale) => {
-    if (pathname === '/') return nextLang === 'en' ? '/' : '/zh';
+    if (pathname === '/') return nextLang === 'en' ? '/' : '/zh/';
     if (/^\/(en|zh)(\/|$)/.test(pathname)) {
       return pathname.replace(/^\/(en|zh)/, `/${nextLang}`);
     }
@@ -60,9 +65,7 @@ export default function SiteHeader({ lang }: { lang: Locale }) {
                 </a>
               );
             }
-            const active =
-              pathname === item.href ||
-              (item.href !== `/${lang}` && pathname.startsWith(`${item.href}/`));
+            const active = isActive(item.href);
             return (
               <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined}>
                 {item.label}
@@ -113,17 +116,32 @@ export default function SiteHeader({ lang }: { lang: Locale }) {
         className={`mobile-nav ${menuOpen ? 'is-open' : ''}`}
         aria-label={lang === 'zh' ? '移动端导航' : 'Mobile navigation'}
       >
-        {navigation[lang].map((item) =>
-          item.external ? (
-            <a key={item.href} href={item.href} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>
-              {item.label}
-            </a>
-          ) : (
-            <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+        {navigation[lang].map((item) => {
+          if (item.external) {
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </a>
+            );
+          }
+          const active = isActive(item.href);
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
               {item.label}
             </Link>
-          ),
-        )}
+          );
+        })}
       </nav>
     </header>
   );

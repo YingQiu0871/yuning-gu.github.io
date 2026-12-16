@@ -1,6 +1,16 @@
 import type { Metadata } from 'next';
-import { isValidLocale } from '@/lib/i18n/config';
+import { isValidLocale, type Locale } from '@/lib/i18n/config';
 import { SITE_URL } from '@/lib/site-content';
+
+const SITE_NAME: Record<Locale, string> = {
+  en: 'Yuning Gu',
+  zh: '谷昱宁',
+};
+
+const OG_LOCALE: Record<Locale, string> = {
+  en: 'en_GB',
+  zh: 'zh_CN',
+};
 
 export function createPageMetadata(
   lang: string,
@@ -13,6 +23,7 @@ export function createPageMetadata(
   if (!isValidLocale(lang)) return {};
   const localized = copy[lang];
   const canonical = `${SITE_URL}/${lang}/${slug}/`;
+  const title = `${localized.title} | ${SITE_NAME[lang]}`;
 
   return {
     title: localized.title,
@@ -25,9 +36,12 @@ export function createPageMetadata(
       },
     },
     openGraph: {
+      type: 'website',
       url: canonical,
-      title: `${localized.title} | Yuning Gu`,
+      title,
       description: localized.description,
+      siteName: 'Yuning Gu',
+      locale: OG_LOCALE[lang],
       images: [
         {
           url: `${SITE_URL}/og.png`,
@@ -36,6 +50,12 @@ export function createPageMetadata(
           alt: 'Yuning Gu — Pharmaceutical Sciences',
         },
       ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: localized.description,
+      images: [`${SITE_URL}/og.png`],
     },
   };
 }
