@@ -32,7 +32,8 @@ rsync `out/` to the server — see [`.github/workflows/deploy.yml`](.github/work
 and [`deploy/DEPLOY.md`](deploy/DEPLOY.md).
 
 To preview the exported site locally, run `npm start` after a build. It serves `out/`
-at http://localhost:3000 via `serve`.
+at http://localhost:3000 via the pinned `serve` dev dependency (installed by `npm ci`;
+nothing is fetched from the registry at start).
 
 ## Site URL
 
