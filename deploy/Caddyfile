@@ -20,6 +20,27 @@
 	}
 }
 
+# blog.yingqiu.me needs its own policy:
+# - NoteFrame embeds same-origin /notes/*.html, so framing must allow 'self'
+#   (X-Frame-Options DENY or frame-ancestors 'none' would block those notes).
+# - LXGW WenKai Screen CSS and woff2 files load from cdn.jsdelivr.net.
+# - NetEase playlist covers load from p*.music.126.net (still http:// until the
+#   blog switches them to https).
+# - The wangyi-playlist post embeds the NetEase outchain player from music.163.com.
+# Inline theme script, Next.js Flight scripts, inline note scripts/styles and
+# Cloudflare /cdn-cgi/ scripts are covered by 'unsafe-inline' and 'self'.
+(blog_security_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: https://*.music.126.net http://*.music.126.net; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self'; frame-src 'self' https://music.163.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'"
+		-Server
+	}
+}
+
 (cache_headers) {
 	# Matchers are mutually exclusive: Caddy sorts the matcher-less header last,
 	# so a default Cache-Control would otherwise override the asset headers.
@@ -103,7 +124,7 @@ blog.yingqiu.me {
 	root * /var/www/blog
 	encode gzip zstd
 	file_server
-	import security_headers
+	import blog_security_headers
 	import cache_headers
 
 	@no-trailing-slash {
@@ -113,7 +134,7 @@ blog.yingqiu.me {
 	redir @no-trailing-slash {http.request.uri.path}/ permanent
 
 	handle_errors {
-		import security_headers
+		import blog_security_headers
 		header Cache-Control "no-store"
 		@404 expression `{http.error.status_code} == 404`
 		rewrite @404 /404.html
