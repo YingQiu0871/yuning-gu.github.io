@@ -16,6 +16,6 @@ if [[ ! -f "$SRC" ]]; then
   exit 1
 fi
 
-caddy validate --config "$SRC"
+caddy validate --config "$SRC" --adapter caddyfile
 install -m 644 "$SRC" "$DEST"
 systemctl reload caddy

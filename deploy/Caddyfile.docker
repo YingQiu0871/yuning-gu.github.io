@@ -15,8 +15,10 @@
 		-Server
 	}
 
-	header Cache-Control "public, max-age=0, must-revalidate"
 	header /_next/static/* Cache-Control "public, max-age=31536000, immutable"
+	# Default for everything except /_next/static/*, which keeps the immutable header.
+	@revalidate not path /_next/static/*
+	header @revalidate Cache-Control "public, max-age=0, must-revalidate"
 
 	@no-trailing-slash {
 		path_regexp ^/.*[^/]$
