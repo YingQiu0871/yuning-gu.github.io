@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import './globals.css';
-import ThemeScript from '@/components/layout/ThemeScript';
 import LostArt from '@/components/poster/LostArt';
 import { fontVariables } from '@/lib/fonts';
 
@@ -13,15 +12,12 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   return (
     <html lang="en" className={fontVariables} suppressHydrationWarning>
-      <head>
-        <ThemeScript />
-      </head>
       <body className="lost-body">
         <main className="lost-page">
           <LostArt />
 
           <header className="lost-header">
-            <Link className="brand" href="/" aria-label="Yuning Gu home">
+            <Link className="brand" href="/en/" aria-label="Yuning Gu home">
               <span className="brand-mark" aria-hidden="true">
                 YG
               </span>
@@ -47,10 +43,10 @@ export default function GlobalNotFound() {
               <span lang="zh">这个地址可能已经改了，或者页面已经不在了。</span>
             </p>
             <div className="lost-actions">
-              <Link className="button button-primary" href="/">
+              <Link className="button button-primary" href="/en/">
                 Back to home
               </Link>
-              <Link className="button button-secondary" href="/zh/">
+              <Link className="button button-secondary" href="/zh/" lang="zh">
                 返回中文首页
               </Link>
             </div>
@@ -58,6 +54,15 @@ export default function GlobalNotFound() {
               <Link href="/en/research/">Research</Link>
               <Link href="/en/publications/">Publications</Link>
               <Link href="/en/contact/">Contact</Link>
+              <Link href="/zh/research/" lang="zh">
+                研究
+              </Link>
+              <Link href="/zh/publications/" lang="zh">
+                论文
+              </Link>
+              <Link href="/zh/contact/" lang="zh">
+                联系
+              </Link>
             </nav>
           </section>
         </main>
