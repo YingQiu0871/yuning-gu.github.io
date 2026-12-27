@@ -38,7 +38,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
       title: zh ? '教育' : 'Education',
       summary: zh
         ? '巴黎萨克雷大学 D2HP 硕士二年级；药物制剂学学士。'
-        : 'M2 D2HP at Université Paris-Saclay; B.S. in Pharmaceutic Preparations.',
+        : 'M2 D2HP at Université Paris-Saclay; B.S. in Pharmaceutics.',
     },
     {
       href: `/${lang}/about`,
@@ -52,7 +52,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
   return (
     <>
       <section className="poster-hero" aria-labelledby="hero-title">
-        <HeroPoster label={`${profile.name} portrait`} />
+        <HeroPoster label={zh ? `${profile.chineseName}肖像` : `${profile.name} portrait`} />
         <div className="poster-hero-copy section-shell">
           <h1 id="hero-title">
             {content.title}
