@@ -17,17 +17,17 @@ permissions:
 
 concurrency:
   group: deploy
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 24
           cache: npm
@@ -45,7 +45,7 @@ jobs:
         run: npm run build
 
       - name: Upload site artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: site
           path: out
@@ -56,21 +56,66 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout deploy files
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
       - name: Download site artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: site
           path: out
 
       - name: Install SSH key
-        uses: shimataro/ssh-key-action@v2
+        uses: shimataro/ssh-key-action@87a8f067114a8ce263df83e9ed5c849953548bc3 # v2.8.1
         with:
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           name: id_rsa
+          # Host keys are written in the next step. "unnecessary" keeps this
+          # action from failing when DEPLOY_KNOWN_HOSTS is not set yet.
           known_hosts: unnecessary
+          if_key_exists: replace
+
+      - name: Configure SSH host checking
+        env:
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          if [ -n "$DEPLOY_KNOWN_HOSTS" ]; then
+            printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+            chmod 600 ~/.ssh/known_hosts
+            echo "SSH_STRICT=yes" >> "$GITHUB_ENV"
+          else
+            echo "DEPLOY_KNOWN_HOSTS is not set; falling back to accept-new."
+            echo "Add the server host key as a secret before relying on strict checks."
+            echo "SSH_STRICT=accept-new" >> "$GITHUB_ENV"
+          fi
 
       - name: Sync to server
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/var/www/site' }}
         run: |
           rsync -az --delete \
-            -e "ssh -p $DEPLOY_PORT -o StrictHostKeyChecking=accept-new" \
-            out/ "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ vars.DEPLOY_PATH || '/var/www/site' }}/"
+            -e "ssh -p $DEPLOY_PORT -o StrictHostKeyChecking=$SSH_STRICT" \
+            out/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/"
+          rsync -az \
+            -e "ssh -p $DEPLOY_PORT -o StrictHostKeyChecking=$SSH_STRICT" \
+            deploy/Caddyfile "${DEPLOY_USER}@${DEPLOY_HOST}:yingqiu-Caddyfile"
+
+      - name: Reload Caddy if the server helper is installed
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          ssh -p "$DEPLOY_PORT" -o StrictHostKeyChecking="$SSH_STRICT" \
+            "${DEPLOY_USER}@${DEPLOY_HOST}" \
+            'src="$HOME/yingqiu-Caddyfile"
+             if sudo -n /usr/local/sbin/yingqiu-apply-caddy "$src"; then
+               echo "Caddyfile applied and Caddy reloaded."
+             else
+               echo "Skipped Caddy reload: install deploy/yingqiu-apply-caddy and the sudoers rule first."
+               echo "Until then, copy deploy/Caddyfile to /etc/caddy/Caddyfile and reload Caddy by hand."
+             fi'

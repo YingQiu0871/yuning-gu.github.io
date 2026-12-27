@@ -3,6 +3,7 @@
 #   docker build -f deploy/Dockerfile -t yingqiu-site \
 #     --build-arg NEXT_PUBLIC_SITE_URL=https://yingqiu.me .
 # Or use deploy/docker-compose.yml.
+# This image serves only this site. Blog and Evolune stay on the VPS Caddyfile.
 
 FROM node:24-alpine AS build
 WORKDIR /app
@@ -17,5 +18,5 @@ RUN npm run build
 
 FROM caddy:2.9-alpine
 COPY --from=build /app/out /var/www/site
-COPY deploy/Caddyfile /etc/caddy/Caddyfile
-EXPOSE 80 443
+COPY deploy/Caddyfile.docker /etc/caddy/Caddyfile
+EXPOSE 80
