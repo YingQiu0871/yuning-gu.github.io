@@ -39,13 +39,21 @@ if [[ -n "$DEPLOYER_KEY" ]]; then
   echo "$DEPLOYER_KEY" > /home/deployer/.ssh/authorized_keys
   chown deployer:deployer /home/deployer/.ssh/authorized_keys
   chmod 600 /home/deployer/.ssh/authorized_keys
-  # Give deployer ownership of the site dirs so rsync can write to it
-  chown -R deployer:deployer "${SITE_DIRS[@]}"
+  # This repository deploys only the academic homepage.
+  # Keep blog and Evolune writable by their own deploy users if they share the machine.
+  chown -R deployer:deployer /var/www/site
 fi
 
 echo "==> Writing Caddyfile for $DOMAIN"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 sed "s/yingqiu.me/$DOMAIN/g" "$SCRIPT_DIR/Caddyfile" > /etc/caddy/Caddyfile
+
+if [[ -f "$SCRIPT_DIR/yingqiu-apply-caddy" ]]; then
+  echo "==> Installing Caddy reload helper"
+  install -m 755 "$SCRIPT_DIR/yingqiu-apply-caddy" /usr/local/sbin/yingqiu-apply-caddy
+  echo 'deployer ALL=(root) NOPASSWD: /usr/local/sbin/yingqiu-apply-caddy' > /etc/sudoers.d/yingqiu-caddy
+  chmod 440 /etc/sudoers.d/yingqiu-caddy
+fi
 
 echo "==> Enabling and reloading Caddy"
 systemctl enable caddy
@@ -55,4 +63,5 @@ echo
 echo "Done. Next steps:"
 echo "  1. Point DNS: A/AAAA records for $DOMAIN -> this server's IP, CNAME www -> $DOMAIN"
 echo "  2. Verify: curl -I https://$DOMAIN  (Caddy gets the certificate automatically)"
-echo "  3. Add GitHub Actions secrets: DEPLOY_HOST, DEPLOY_USER=deployer, DEPLOY_SSH_KEY, DEPLOY_PORT (if not 22)"
+echo "  3. Add GitHub Actions secrets: DEPLOY_HOST, DEPLOY_USER=deployer, DEPLOY_SSH_KEY, DEPLOY_PORT (if not 22), DEPLOY_KNOWN_HOSTS"
+echo "  4. ssh-keyscan -p <port> <host>  # paste the output into DEPLOY_KNOWN_HOSTS"

@@ -1,11 +1,38 @@
 # Caddyfile — serves the static site exported to /var/www/site
 # Replace yingqiu.me with your real domain (setup-server.sh does this automatically).
 # Docs: https://caddyserver.com/docs/caddyfile
+#
+# After merge, copy this file to /etc/caddy/Caddyfile and reload Caddy.
+# The GitHub Actions deploy does that only when the server sudoers helper is installed;
+# see deploy/DEPLOY.md.
+
+(security_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		# Next.js static export emits inline Flight scripts, and Cloudflare injects
+		# challenge / email-decode markup. Hash or nonce CSP is not stable here.
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'"
+		-Server
+	}
+}
+
+(cache_headers) {
+	header Cache-Control "public, max-age=0, must-revalidate"
+	header /_next/static/* Cache-Control "public, max-age=31536000, immutable"
+	@static_files path *.woff2 *.webp *.png *.ico *.svg *.jpg *.jpeg *.gif *.css *.js
+	header @static_files Cache-Control "public, max-age=604800"
+}
 
 yingqiu.me {
 	root * /var/www/site
 	encode gzip zstd
 	file_server
+	import security_headers
+	import cache_headers
 
 	# Canonical trailing slashes (the site uses /en/, /zh/ style URLs)
 	@no-trailing-slash {
@@ -13,6 +40,9 @@ yingqiu.me {
 		not path_regexp ^/.*\.[^/]+$
 	}
 	redir @no-trailing-slash {http.request.uri.path}/ permanent
+
+	# Bare domain is the English homepage
+	redir / /en/ permanent
 
 	# Projects merged into Research, Skills into About (Nov 2026)
 	@old-projects path_regexp oldp ^/(en|zh)/projects/?$
@@ -22,16 +52,11 @@ yingqiu.me {
 
 	# Friendly 404 — Next.js exports 404.html for the custom not-found page
 	handle_errors {
+		import security_headers
+		header Cache-Control "no-store"
 		@404 expression `{http.error.status_code} == 404`
 		rewrite @404 /404.html
 		file_server
-	}
-
-	header {
-		X-Content-Type-Options "nosniff"
-		Referrer-Policy "strict-origin-when-cross-origin"
-		Permissions-Policy "camera=(), microphone=(), geolocation=()"
-		-Server
 	}
 }
 
@@ -40,6 +65,8 @@ evolune.yingqiu.me {
 	root * /var/www/evolune
 	encode gzip zstd
 	file_server
+	import security_headers
+	import cache_headers
 
 	@no-trailing-slash {
 		path_regexp ^/.*[^/]$
@@ -48,21 +75,17 @@ evolune.yingqiu.me {
 	redir @no-trailing-slash {http.request.uri.path}/ permanent
 
 	handle_errors {
+		import security_headers
+		header Cache-Control "no-store"
 		@404 expression `{http.error.status_code} == 404`
 		rewrite @404 /404.html
 		file_server
-	}
-
-	header {
-		X-Content-Type-Options "nosniff"
-		Referrer-Policy "strict-origin-when-cross-origin"
-		Permissions-Policy "camera=(), microphone=(), geolocation=()"
-		-Server
 	}
 }
 
 # Redirect www to the bare domain
 www.yingqiu.me {
+	import security_headers
 	redir https://yingqiu.me{uri} permanent
 }
 
@@ -71,6 +94,8 @@ blog.yingqiu.me {
 	root * /var/www/blog
 	encode gzip zstd
 	file_server
+	import security_headers
+	import cache_headers
 
 	@no-trailing-slash {
 		path_regexp ^/.*[^/]$
@@ -79,15 +104,10 @@ blog.yingqiu.me {
 	redir @no-trailing-slash {http.request.uri.path}/ permanent
 
 	handle_errors {
+		import security_headers
+		header Cache-Control "no-store"
 		@404 expression `{http.error.status_code} == 404`
 		rewrite @404 /404.html
 		file_server
-	}
-
-	header {
-		X-Content-Type-Options "nosniff"
-		Referrer-Policy "strict-origin-when-cross-origin"
-		Permissions-Policy "camera=(), microphone=(), geolocation=()"
-		-Server
 	}
 }

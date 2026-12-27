@@ -1,0 +1,48 @@
+# Site-only Caddyfile for the optional Docker image.
+# The production VPS Caddyfile also serves blog and Evolune; this container only has this site.
+
+:80 {
+	root * /var/www/site
+	encode gzip zstd
+	file_server
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'"
+		-Server
+	}
+
+	header Cache-Control "public, max-age=0, must-revalidate"
+	header /_next/static/* Cache-Control "public, max-age=31536000, immutable"
+
+	@no-trailing-slash {
+		path_regexp ^/.*[^/]$
+		not path_regexp ^/.*\.[^/]+$
+	}
+	redir @no-trailing-slash {http.request.uri.path}/ permanent
+
+	redir / /en/ permanent
+
+	@old-projects path_regexp oldp ^/(en|zh)/projects/?$
+	redir @old-projects /{re.oldp.1}/research/ permanent
+	@old-skills path_regexp olds ^/(en|zh)/skills/?$
+	redir @old-skills /{re.olds.1}/about/ permanent
+
+	handle_errors {
+		header {
+			X-Content-Type-Options "nosniff"
+			X-Frame-Options "DENY"
+			Referrer-Policy "strict-origin-when-cross-origin"
+			Permissions-Policy "camera=(), microphone=(), geolocation=()"
+			Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'"
+			Cache-Control "no-store"
+			-Server
+		}
+		@404 expression `{http.error.status_code} == 404`
+		rewrite @404 /404.html
+		file_server
+	}
+}
