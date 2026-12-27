@@ -4,6 +4,7 @@ import { isValidLocale } from '@/lib/i18n/config';
 import { createPageMetadata } from '@/lib/metadata';
 import Authors from '@/components/Authors';
 import {
+  formatPublicationDate,
   pageLabels,
   publicationNotes,
   publicationTypeLabels,
@@ -48,7 +49,7 @@ export default async function PublicationsPage({ params }: { params: Promise<{ l
           <article className="content-card publication-card" key={publication.doi}>
             <div>
               <span className="meta">
-                {publicationTypeLabels[lang][publication.type]}, {publication.date.slice(0, 4)}
+                {publicationTypeLabels[lang][publication.type]}, {formatPublicationDate(publication.date, lang)}
               </span>
               <h2>{publication.title}</h2>
               <p className="authors">

@@ -4,13 +4,16 @@ import type { Locale } from '@/lib/i18n/config';
 // or edit the fallback below. Deploy script: deploy/setup-server.sh · workflow: .github/workflows/deploy.yml
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://yingqiu.me';
 
+// Bump when page content or metadata changes so sitemap lastmod stays current.
+export const CONTENT_UPDATED = '2026-12-27';
+
 export const profile = {
   name: 'Yuning Gu',
   chineseName: '谷昱宁',
   email: 'yuning.gu@universite-paris-saclay.fr',
   personalEmail: 'yuning.gu@outlook.com',
   orcid: 'https://orcid.org/0009-0003-2561-8122',
-  googleScholar: 'https://scholar.google.com/citations?user=QUiuMUMAAAAJ&hl=zh-CN',
+  googleScholar: 'https://scholar.google.com/citations?user=QUiuMUMAAAAJ',
   linkedin: 'https://www.linkedin.com/in/yuninggu2002',
   github: 'https://github.com/YingQiu0871',
   researchGate: 'https://www.researchgate.net/profile/Yuning-Gu',
@@ -20,6 +23,7 @@ export const navigation = {
   en: [
     { label: 'Home', href: '/en' },
     { label: 'About', href: '/en/about' },
+    { label: 'Education', href: '/en/education' },
     { label: 'Research', href: '/en/research' },
     { label: 'Publications', href: '/en/publications' },
     { label: 'Blog', href: 'https://blog.yingqiu.me', external: true },
@@ -29,6 +33,7 @@ export const navigation = {
   zh: [
     { label: '首页', href: '/zh' },
     { label: '关于', href: '/zh/about' },
+    { label: '教育', href: '/zh/education' },
     { label: '研究', href: '/zh/research' },
     { label: '论文', href: '/zh/publications' },
     { label: '博客', href: 'https://blog.yingqiu.me', external: true },
@@ -54,12 +59,6 @@ export const homeContent = {
     statusTitle: 'M2 Development of Drugs and Health Products (D2HP)',
     statusBody: 'Faculty of Pharmacy, Université Paris-Saclay',
     location: 'Paris-Saclay, France',
-    statLabels: {
-      publications: 'Peer-reviewed publications',
-      firstAuthor: 'As first or co-first author',
-      corresponding: 'As corresponding author',
-    },
-    focusHeading: 'Research focus',
     focusIntro:
       'My current work is in pharmaceutical technology. Two earlier lines of research, in metabolic health data and in natural products, shaped how I design experiments and read evidence.',
     focusAreas: [
@@ -82,11 +81,6 @@ export const homeContent = {
         text: 'GC–MS, enzyme-inhibition assays, network pharmacology, molecular docking, and in vivo validation of bioactive compounds for diabetes. It gave me my grounding in analytical and experimental methods.',
       },
     ],
-    latestHeading: 'Latest highlights',
-    latestLink: 'See all experience',
-    publicationHeading: 'Selected publications',
-    publicationLink: 'View all publications',
-    educationHeading: 'Education',
     contactHeading: 'Let’s connect',
     contactBody:
       'If you supervise internships or PhD projects in pharmaceutical technology, or want to talk about hot-melt extrusion and printed dosage forms, I would be glad to hear from you.',
@@ -107,12 +101,6 @@ export const homeContent = {
     statusTitle: 'M2 Development of Drugs and Health Products（D2HP）',
     statusBody: '巴黎萨克雷大学药学院',
     location: '法国巴黎萨克雷',
-    statLabels: {
-      publications: '同行评议论文',
-      firstAuthor: '第一或共同第一作者',
-      corresponding: '通讯作者',
-    },
-    focusHeading: '研究方向',
     focusIntro:
       '我目前的研究集中在药物制剂技术。此前在代谢健康数据和天然产物两个方向上的工作，影响了我设计实验和解读证据的方式。',
     focusAreas: [
@@ -135,53 +123,11 @@ export const homeContent = {
         text: '运用 GC–MS、酶抑制实验、网络药理、分子对接和体内验证，研究天然活性成分对糖尿病的作用。这段经历打下了我的分析与实验方法基础。',
       },
     ],
-    latestHeading: '近期动态',
-    latestLink: '查看全部经历',
-    publicationHeading: '代表性论文',
-    publicationLink: '查看全部论文',
-    educationHeading: '教育背景',
     contactHeading: '保持联系',
     contactBody: '如果你在招药物制剂技术方向的实习生或博士生，或者想聊聊热熔挤出和 3D 打印制剂，欢迎给我写信。',
     emailCta: '发送邮件',
   },
 } satisfies Record<Locale, Record<string, unknown>>;
-
-export const highlights = {
-  en: [
-    {
-      date: 'Sep 2026',
-      title: 'Started M2 D2HP at Université Paris-Saclay',
-      text: 'Second year of the international master’s programme in drug development and health products.',
-    },
-    {
-      date: 'Apr–Jul 2026',
-      title: 'Completed a research internship at the University of Szeged',
-      text: 'Hot-melt extrusion of HPMC-based filaments for potential FDM tablet printing, supervised by Dr. habil. Tamás Sovány.',
-    },
-    {
-      date: 'Jan 2026',
-      title: 'New article published in Medicine',
-      text: 'A cross-sectional NHANES study evaluating UHR as a predictor of cardiovascular disease in cancer patients.',
-    },
-  ],
-  zh: [
-    {
-      date: '2026.09',
-      title: '进入巴黎萨克雷大学 M2 D2HP',
-      text: '药物研发与健康产品方向国际硕士项目的第二年。',
-    },
-    {
-      date: '2026.04–07',
-      title: '完成塞格德大学科研实习',
-      text: '在 Dr. habil. Tamás Sovány 指导下，开展 HPMC 基丝材热熔挤出及其用于 FDM 片剂打印的潜力研究。',
-    },
-    {
-      date: '2026.01',
-      title: '新论文发表于 Medicine',
-      text: '基于 NHANES 数据，研究 UHR 对癌症患者心血管疾病的预测表现。',
-    },
-  ],
-} satisfies Record<Locale, Array<{ date: string; title: string; text: string }>>;
 
 export const education = {
   en: [
@@ -200,7 +146,7 @@ export const education = {
         'First year of the programme, followed by a research internship in pharmaceutical technology at the University of Szeged (Apr–Jul 2026).',
     },
     {
-      degree: 'B.S. in Pharmaceutic Preparations',
+      degree: 'B.S. in Pharmaceutics',
       school: 'Heilongjiang University of Chinese Medicine',
       period: '2021–2025',
       description:
@@ -382,6 +328,19 @@ export const publicationNotes: Record<string, string> = {
   'Corresponding author': '通讯作者',
   'Co-first author': '共同第一作者',
 };
+
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export function formatPublicationDate(date: string, lang: Locale): string {
+  if (/^\d{4}$/.test(date)) return date;
+  const [year, month, day] = date.split('-');
+  if (!year || !month) return date;
+  if (lang === 'zh') {
+    return day ? `${year}.${month}.${day}` : `${year}.${month}`;
+  }
+  const monthLabel = MONTHS_EN[Number(month) - 1] ?? month;
+  return day ? `${Number(day)} ${monthLabel} ${year}` : `${monthLabel} ${year}`;
+}
 
 export const publicationTypeLabels = {
   en: {

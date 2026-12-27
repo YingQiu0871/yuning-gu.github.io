@@ -26,7 +26,7 @@ const copy = {
       'I am an M2 student in Development of Drugs and Health Products (D2HP) at the Faculty of Pharmacy, Université Paris-Saclay.',
     storyEyebrow: 'Academic profile',
     paragraphs: [
-      'My undergraduate training in Pharmaceutic Preparations at Heilongjiang University of Chinese Medicine gave me a foundation in formulation science, modern drug-delivery systems, pharmaceutical analysis, and experimental pharmacology. Together, these subjects taught me to see drug development across design, manufacture, quality evaluation, and biological effect.',
+      'My undergraduate training in Pharmaceutics at Heilongjiang University of Chinese Medicine gave me a foundation in formulation science, modern drug-delivery systems, pharmaceutical analysis, and experimental pharmacology. Together, these subjects taught me to see drug development across design, manufacture, quality evaluation, and biological effect.',
       'Beyond coursework, I investigated natural-product interventions for diabetes using GC–MS, enzyme-inhibition assays, network pharmacology, molecular docking, and in vivo validation. Quality-control experience at Bayer (China) and Dihon Pharmaceutical further introduced me to HPLC, near-infrared spectroscopy, microbiological testing, and GMP systems.',
       'In the D2HP programme at Université Paris-Saclay, my training has expanded to drug development, major pathologies, pharmacy and biotechnology, and interdisciplinary pharmaceutical science. I have also extended my experimental background into clinical data analysis, using NHANES data to study the predictive performance of UHR for cardiovascular disease in cancer patients.',
       'From April to July 2026, under the supervision of Dr. habil. Tamás Sovány at the University of Szeged, I investigated hot-melt extrusion of HPMC-based filaments for potential FDM tablet printing. Across these experiences, I am most interested in connecting formulation technology, drug delivery, experimental pharmacology, and population evidence to develop health products that are both scientifically robust and practically relevant.',
@@ -189,7 +189,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
 
       <div className="contact-grid about-grid">
         <div className="profile-card cutout-card">
-          <PortraitCutout label={`${profile.name} portrait`} />
+          <PortraitCutout label={lang === 'zh' ? `${profile.chineseName}肖像` : `${profile.name} portrait`} />
           <div className="profile-card-copy">
             <p className="card-label">Yuning Gu 谷昱宁</p>
             <p>{lang === 'zh' ? '药物科学、制剂技术、临床研究' : 'Pharmaceutical sciences, formulation, clinical research'}</p>

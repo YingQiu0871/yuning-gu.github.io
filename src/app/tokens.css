@@ -12,7 +12,7 @@
   --color-paper: oklch(19% 0.035 232); --color-paper-2: oklch(24% 0.04 232); --color-paper-3: oklch(30% 0.045 232);
   --color-ink: oklch(93% 0.075 96); --color-ink-2: oklch(88% 0.055 96); --color-muted: oklch(72% 0.045 228);
   --color-rule: oklch(40% 0.045 232);
-  --color-accent: oklch(57% 0.205 33); --color-accent-deep: oklch(50% 0.19 33); --color-accent-text: oklch(67% 0.2 36); --color-accent-ink: oklch(95% 0.065 96);
+  --color-accent: oklch(54% 0.205 33); --color-accent-deep: oklch(48% 0.19 33); --color-accent-text: oklch(67% 0.2 36); --color-accent-ink: oklch(95% 0.065 96);
   --color-focus: oklch(67% 0.2 36);
   --font-display: "Anton", "Impact", sans-serif; --font-body: "Public Sans", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-body);
