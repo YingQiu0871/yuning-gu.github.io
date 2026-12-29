@@ -22,6 +22,16 @@ export default function SiteHeader({ lang }: { lang: Locale }) {
     return () => window.removeEventListener('keydown', closeOnEscape);
   }, [menuOpen]);
 
+  useEffect(() => {
+    const desktopNav = window.matchMedia('(min-width: 1001px)');
+    const closeOnDesktop = () => {
+      if (desktopNav.matches) setMenuOpen(false);
+    };
+    closeOnDesktop();
+    desktopNav.addEventListener('change', closeOnDesktop);
+    return () => desktopNav.removeEventListener('change', closeOnDesktop);
+  }, []);
+
   const activePath = pathname.replace(/\/+$/, '') || '/';
   const currentPath = activePath === '/' && lang === 'en' ? '/en' : activePath;
   const isActive = (href: string) =>
