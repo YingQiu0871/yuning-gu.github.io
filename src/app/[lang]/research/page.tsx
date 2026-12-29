@@ -1,5 +1,4 @@
 import { notFound } from 'next/navigation';
-import PageArt from '@/components/poster/PageArt';
 import { isValidLocale } from '@/lib/i18n/config';
 import { createPageMetadata } from '@/lib/metadata';
 import { homeContent, pageLabels, projects } from '@/lib/site-content';
@@ -24,48 +23,47 @@ export default async function ResearchPage({ params }: { params: Promise<{ lang:
   if (!isValidLocale(lang)) notFound();
   const content = homeContent[lang];
   const label = pageLabels[lang];
+  const projectList = projects[lang];
 
   return (
     <div className="page-shell">
       <header className="page-heading">
-        <PageArt />
-        <p className="eyebrow">{lang === 'zh' ? '药物制剂技术' : 'Pharmaceutical technology'}</p>
         <h1>{label.research}</h1>
-        <p>{content.focusIntro}</p>
+        <p className="page-intro">{content.focusIntro}</p>
       </header>
 
-      <div className="content-grid">
-        {content.focusAreas.map((area) => (
-          <article className="content-card" key={area.number}>
-            <span className="meta">
-              {area.number} {area.tag}
-            </span>
-            <h2>{area.title}</h2>
-            <p>{area.text}</p>
-          </article>
-        ))}
-      </div>
-
-      <section className="page-section" aria-labelledby="projects-title">
-        <h2 id="projects-title">{lang === 'zh' ? '研究项目' : 'Projects'}</h2>
-        <div className="stack-list">
-          {projects[lang].map((project) => (
-            <article className="content-card" key={project.title}>
-              <time>{project.period}</time>
-              <h3>{project.title}</h3>
-              <p className="organization">{project.role}</p>
-              <p>{project.description}</p>
-              <div className="tag-list">
-                {project.tags.map((tag) => (
-                  <span className="tag" key={tag}>
-                    {tag}
-                  </span>
-                ))}
-              </div>
+      {content.focusAreas.length > 0 ? (
+        <div className="research-grid">
+          {content.focusAreas.map((area, index) => (
+            <article
+              className={`research-item ${index === 0 ? 'research-item-current' : ''}`}
+              key={area.title}
+            >
+              <span className={`meta ${index === 0 ? 'meta-current' : ''}`}>{area.tag}</span>
+              <h2>{area.title}</h2>
+              <p>{area.text}</p>
             </article>
           ))}
         </div>
-      </section>
+      ) : null}
+
+      {projectList.length > 0 ? (
+        <section className="page-section" aria-labelledby="projects-title">
+          <h2 id="projects-title">{lang === 'zh' ? '研究项目' : 'Projects'}</h2>
+          <div className="stack-list">
+            {projectList.map((project) => (
+              <article className="stack-item" key={project.title}>
+                <time>{project.period}</time>
+                <div className="stack-item-body">
+                  <h3>{project.title}</h3>
+                  <p className="organization">{project.role}</p>
+                  <p>{project.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

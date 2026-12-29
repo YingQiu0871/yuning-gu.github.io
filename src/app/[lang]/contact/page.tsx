@@ -1,5 +1,4 @@
 import { notFound } from 'next/navigation';
-import PageArt from '@/components/poster/PageArt';
 import { isValidLocale } from '@/lib/i18n/config';
 import { createPageMetadata } from '@/lib/metadata';
 import { pageLabels, profile } from '@/lib/site-content';
@@ -22,73 +21,92 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
   const { lang } = await params;
   if (!isValidLocale(lang)) notFound();
   const label = pageLabels[lang];
+  const zh = lang === 'zh';
 
   return (
     <div className="page-shell">
       <header className="page-heading">
-        <PageArt />
-        <p className="eyebrow">{lang === 'zh' ? '交流与合作' : 'Exchange and collaboration'}</p>
         <h1>{label.contact}</h1>
-        <p>{label.contactIntro}</p>
+        <p className="page-intro">{label.contactIntro}</p>
       </header>
 
       <div className="contact-grid">
         <section className="contact-card">
-          <h2>{lang === 'zh' ? '学术联系' : 'Academic contact'}</h2>
-          <div className="contact-detail">
+          <h2>{zh ? '学术联系' : 'Academic contact'}</h2>
+          <a className="contact-detail contact-detail-link" href={`mailto:${profile.email}`}>
             <span>{label.email}</span>
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          </div>
-          <div className="contact-detail">
+            <strong>{profile.email}</strong>
+          </a>
+          <a
+            className="contact-detail contact-detail-link"
+            href={`mailto:${profile.personalEmail}`}
+          >
             <span>{label.personalEmail}</span>
-            <a href={`mailto:${profile.personalEmail}`}>{profile.personalEmail}</a>
-          </div>
+            <strong>{profile.personalEmail}</strong>
+          </a>
           <div className="contact-detail">
             <span>{label.affiliation}</span>
             <strong>
-              {lang === 'zh'
-                ? '巴黎萨克雷大学药学院'
-                : 'Faculty of Pharmacy, Université Paris-Saclay'}
+              {zh ? '巴黎萨克雷大学药学院' : 'Faculty of Pharmacy, Université Paris-Saclay'}
             </strong>
           </div>
           <div className="contact-detail">
             <span>{label.programme}</span>
-            <strong>M2 Development of Drugs and Health Products (D2HP)</strong>
+            <strong>
+              {zh
+                ? '药物与健康产品开发 M2（D2HP）'
+                : 'M2 Development of Drugs and Health Products (D2HP)'}
+            </strong>
           </div>
         </section>
 
         <section className="contact-card">
           <h2>{label.profiles}</h2>
-          <div className="contact-detail">
+          <a
+            className="contact-detail contact-detail-link"
+            href={profile.googleScholar}
+            target="_blank"
+            rel="noreferrer"
+          >
             <span>Google Scholar</span>
-            <a href={profile.googleScholar} target="_blank" rel="noreferrer">
-              Yuning Gu
-            </a>
-          </div>
-          <div className="contact-detail">
+            <strong>Yuning Gu</strong>
+          </a>
+          <a
+            className="contact-detail contact-detail-link"
+            href={profile.orcid}
+            target="_blank"
+            rel="noreferrer"
+          >
             <span>ORCID</span>
-            <a href={profile.orcid} target="_blank" rel="noreferrer">
-              0009-0003-2561-8122
-            </a>
-          </div>
-          <div className="contact-detail">
+            <strong>0009-0003-2561-8122</strong>
+          </a>
+          <a
+            className="contact-detail contact-detail-link"
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+          >
             <span>LinkedIn</span>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer">
-              yuninggu2002
-            </a>
-          </div>
-          <div className="contact-detail">
+            <strong>yuninggu2002</strong>
+          </a>
+          <a
+            className="contact-detail contact-detail-link"
+            href={profile.github}
+            target="_blank"
+            rel="noreferrer"
+          >
             <span>GitHub</span>
-            <a href={profile.github} target="_blank" rel="noreferrer">
-              YingQiu0871
-            </a>
-          </div>
-          <div className="contact-detail">
+            <strong>YingQiu0871</strong>
+          </a>
+          <a
+            className="contact-detail contact-detail-link"
+            href={profile.researchGate}
+            target="_blank"
+            rel="noreferrer"
+          >
             <span>ResearchGate</span>
-            <a href={profile.researchGate} target="_blank" rel="noreferrer">
-              Yuning Gu
-            </a>
-          </div>
+            <strong>Yuning Gu</strong>
+          </a>
         </section>
       </div>
     </div>
