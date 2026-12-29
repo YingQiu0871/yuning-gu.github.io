@@ -9,10 +9,10 @@ The blog is a **separate site** at [blog.yingqiu.me](https://blog.yingqiu.me)
 
 - `src/lib/site-content.ts` — shared profile, education, experience, publication, and homepage content
 - `src/components/home` — homepage sections
-- `src/components/layout` — navigation, theme, and site frame
+- `src/components/layout` — navigation and site frame
 - `src/app/[lang]` — English and Chinese routes
 - `src/app/globals.css` — responsive poster visual system and global styles
-- `deploy/` — Caddyfile (both sites), one-shot server setup script, Docker alternative, and the deployment guide
+- `deploy/` — production Caddyfile for the three sites on the VPS, a site-only Docker Caddyfile, setup script, and the deployment guide
 
 ## Local development
 

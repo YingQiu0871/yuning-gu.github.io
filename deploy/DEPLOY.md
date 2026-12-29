@@ -35,7 +35,7 @@ GitHub Actions（各自构建静态站点）
 - `.github/workflows/deploy.yml` → `NEXT_PUBLIC_SITE_URL` 默认值（或 GitHub 仓库变量 `SITE_URL`）
 - `deploy/Caddyfile` → `yingqiu.me`、`blog.yingqiu.me` 与 `evolune.yingqiu.me` 三个站点块
 
-博客仓库同理：`src/lib/metadata.ts` 的 `SITE_URL` 默认值 + 博客仓库自己的工作流。**博客和主页的 GitHub Secrets 是同一套**（`DEPLOY_HOST` / `DEPLOY_USER=deployer` / `DEPLOY_SSH_KEY`），分别加在各自仓库即可，默认部署目录不同（`/var/www/site` 与 `/var/www/blog`）。
+博客仓库同理：`src/lib/metadata.ts` 的 `SITE_URL` 默认值 + 博客仓库自己的工作流。三个站点可以共用同一台机器，但本仓库的部署用户只需要写 `/var/www/site`。博客与 Evolune 请继续用它们自己的部署目录和权限，不要假设重跑本仓库的 `setup-server.sh` 会改它们的属主。
 
 ## 1. 买服务器
 
@@ -96,7 +96,7 @@ Azure for Students 含 $100 额度 + 12 个月免费服务（[学生优惠说明
    bash deploy/setup-server.sh yingqiu.me "ssh-ed25519 AAAA... github-actions"
    ```
 
-   脚本会：安装 Caddy → 创建 `deployer` 用户（带该公钥）→ 建 `/var/www/site` → 写入并启动 Caddy 配置。
+   脚本会：安装 Caddy → 创建 `deployer` 用户（带该公钥）→ 建站点目录 → 把 `/var/www/site` 交给 `deployer` → 写入并启动 Caddy 配置 → 安装 `yingqiu-apply-caddy` 与对应 sudoers，供后续 Actions 自动 reload。
 
 4. 验证：`curl -I https://yingqiu.me` 应返回 200（证书全自动，无需手动续期）。
 
@@ -112,6 +112,7 @@ Azure for Students 含 $100 额度 + 12 个月免费服务（[学生优惠说明
 | `DEPLOY_USER` | `deployer` |
 | `DEPLOY_SSH_KEY` | `~/.ssh/deploy_key` 的**私钥**内容（含头尾 `-----BEGIN/END-----`） |
 | `DEPLOY_PORT` | SSH 端口（默认 22 可省略） |
+| `DEPLOY_KNOWN_HOSTS` | `ssh-keyscan -p <端口> <主机>` 的输出。未设置时工作流仍会部署，但只使用 `accept-new`，并在日志里提示补上该密钥。 |
 
 **Variables（变量，可选）：**
 
@@ -121,20 +122,29 @@ Azure for Students 含 $100 额度 + 12 个月免费服务（[学生优惠说明
 
 之后 **push 到 `main` 即自动上线**；也可以在 Actions 页手动 “Run workflow”。
 
+工作流会 rsync 静态文件，并把 `deploy/Caddyfile` 拷到服务器家目录的 `yingqiu-Caddyfile`。只有服务器上已经安装 `/usr/local/sbin/yingqiu-apply-caddy` 且 sudoers 允许 `deployer` 无密码执行它时，才会校验、覆盖 `/etc/caddy/Caddyfile` 并 reload。缺少该权限时，静态站点仍会发布，Caddy 配置不会自动更新，日志会写明需要手动同步。
+
+**合并本变更后、第一次依赖新 Caddy 规则之前，请确认：**
+
+1. 把当前仓库的 `deploy/Caddyfile` 同步到服务器并 `caddy reload`，或先安装 helper / sudoers 再跑一次 workflow。
+2. 验证 `https://yingqiu.me/` 301 到 `/en/`，`/en/projects/` 与 `/en/skills/` 分别 301 到 research / about。
+3. 抽查 200 与 404 响应都带有 HSTS、CSP、`X-Frame-Options`。
+4. 如需百度收录，到 Cloudflare 控制台放开 `Baiduspider`（这是托管 robots 规则，仓库改不了）。
+
 ## 5. 日常使用
 
 ```bash
-# 本地预览（含博客草稿）
+# 本地预览
 npm run dev
 
 # 本地全量检查
 npm run typecheck && npm run lint && npm run build
 
-# 只重新生成 RSS（feed.xml 也会在 build 前自动生成）
-npm run feed
+# 预览静态导出
+npm start
 ```
 
-写博客：在**博客仓库**的 `content/blog/en/` 与 `content/blog/zh/` 里按相同文件名写 MDX 即可（字段说明见博客站内《如何在本博客写一篇文章》）。推送后约 1–2 分钟上线。
+博客在独立仓库 [blog.yingqiu.me](https://blog.yingqiu.me) 维护和部署，本仓库不再包含博客草稿或 `npm run feed`。
 
 ## 6. 换域名 / 换服务器
 
@@ -156,7 +166,7 @@ npm run feed
 docker compose -f deploy/docker-compose.yml up -d --build
 ```
 
-镜像内完成构建 + Caddy 托管，80/443 自动映射，效果与方案一相同。
+镜像用 `deploy/Caddyfile.docker`，只托管本站静态文件，容器映射 80 端口。它不包含 blog / Evolune，也不替代生产机上的系统 Caddy。HTTPS 需要在容器前再放一层反向代理，或继续使用方案一。
 
 ## 9. 套 Cloudflare 免费 CDN（推荐）
 
@@ -164,7 +174,7 @@ docker compose -f deploy/docker-compose.yml up -d --build
 
 1. 注册 [Cloudflare](https://dash.cloudflare.com/sign-up) → **Add a site** → `yingqiu.me` → **Free** 计划。
 2. 它会扫描并导入现有记录；确认（没有就手动加）：
-   - `A @ 51.107.68.55`（代理状态：**橙云**）
+   - `A @ <服务器 IPv4>`（代理状态：**橙云**）
    - `CNAME www yingqiu.me`（**橙云**）
 3. **SSL/TLS → Overview**：加密模式选 **Full (strict)**（源站证书有效，此模式最安全）。
 4. **SSL/TLS → Edge Certificates**：打开 **Always Use HTTPS**。

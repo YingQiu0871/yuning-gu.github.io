@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Install once on the VPS as root:
+#   sudo install -m 755 deploy/yingqiu-apply-caddy /usr/local/sbin/yingqiu-apply-caddy
+#   echo 'deployer ALL=(root) NOPASSWD: /usr/local/sbin/yingqiu-apply-caddy' | sudo tee /etc/sudoers.d/yingqiu-caddy
+#   sudo chmod 440 /etc/sudoers.d/yingqiu-caddy
+#
+# GitHub Actions then copies deploy/Caddyfile to ~/yingqiu-Caddyfile and runs:
+#   sudo -n /usr/local/sbin/yingqiu-apply-caddy
+set -euo pipefail
+
+SRC="${1:-${HOME}/yingqiu-Caddyfile}"
+DEST="/etc/caddy/Caddyfile"
+
+if [[ ! -f "$SRC" ]]; then
+  echo "missing Caddyfile: $SRC" >&2
+  exit 1
+fi
+
+caddy validate --config "$SRC" --adapter caddyfile
+install -m 644 "$SRC" "$DEST"
+systemctl reload caddy

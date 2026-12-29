@@ -10,7 +10,6 @@ export default function HomePage({ lang }: { lang: Locale }) {
   const first = publications.filter((p) => p.firstAuthor).length;
   const corresponding = publications.filter((p) => p.corresponding).length;
 
-  // The home page is a poster, a paragraph and a contents list; the detail lives on the inner pages.
   const index = [
     {
       href: `/${lang}/research`,
@@ -37,8 +36,8 @@ export default function HomePage({ lang }: { lang: Locale }) {
       href: `/${lang}/education`,
       title: zh ? '教育' : 'Education',
       summary: zh
-        ? '巴黎萨克雷大学 D2HP 硕士二年级；药物制剂学学士。'
-        : 'M2 D2HP at Université Paris-Saclay; B.S. in Pharmaceutic Preparations.',
+        ? '巴黎萨克雷大学药物与健康产品开发 M2（D2HP）；药物制剂学学士。'
+        : 'M2 D2HP at Université Paris-Saclay; B.S. in Pharmaceutics.',
     },
     {
       href: `/${lang}/about`,
@@ -52,19 +51,20 @@ export default function HomePage({ lang }: { lang: Locale }) {
   return (
     <>
       <section className="poster-hero" aria-labelledby="hero-title">
-        <HeroPoster label={`${profile.name} portrait`} />
+        <HeroPoster label={zh ? `${profile.chineseName}肖像` : `${profile.name} portrait`} />
         <div className="poster-hero-copy section-shell">
           <h1 id="hero-title">
             {content.title}
             <span className="hot">{content.titleAccent}</span>
             {content.titleEnd}
           </h1>
+          <p className="hero-subhead">{content.subhead}</p>
           <div className="hero-actions">
-            <Link className="button button-primary" href={`/${lang}/research`}>
-              {content.primaryCta}
+            <Link className="button button-primary" href={`/${lang}/contact`}>
+              {content.seekingCta}
             </Link>
-            <Link className="button button-secondary" href={`/${lang}/publications`}>
-              {content.secondaryCta}
+            <Link className="button button-secondary" href={`/${lang}/research`}>
+              {content.primaryCta}
             </Link>
           </div>
         </div>
@@ -73,6 +73,13 @@ export default function HomePage({ lang }: { lang: Locale }) {
       <section className="intro-strip section-shell">
         <p className="hero-intro">{content.intro}</p>
         <div className="intro-side">
+          <p className="seeking-note">
+            <strong>{content.seekingLabel}</strong>
+            <span>{content.seekingText}</span>
+            <Link className="text-link" href={`/${lang}/contact`}>
+              {content.seekingCta}
+            </Link>
+          </p>
           <aside className="poster" aria-label={content.statusLabel}>
             <div className="poster-band">
               <p className="card-label">{content.statusLabel}</p>
@@ -81,13 +88,6 @@ export default function HomePage({ lang }: { lang: Locale }) {
               <span>{content.location}</span>
             </div>
           </aside>
-          <p className="seeking-note">
-            <strong>{content.seekingLabel}</strong>
-            <span>{content.seekingText}</span>
-            <Link className="text-link" href={`/${lang}/contact`}>
-              {content.seekingCta}
-            </Link>
-          </p>
         </div>
       </section>
 
@@ -97,6 +97,9 @@ export default function HomePage({ lang }: { lang: Locale }) {
             <span className="index-number">{String(position + 1).padStart(2, '0')}</span>
             <h2>{item.title}</h2>
             <p>{item.summary}</p>
+            <span className="index-arrow" aria-hidden="true">
+              →
+            </span>
           </Link>
         ))}
       </nav>

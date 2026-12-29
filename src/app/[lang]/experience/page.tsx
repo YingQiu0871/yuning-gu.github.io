@@ -1,5 +1,4 @@
 import { notFound } from 'next/navigation';
-import PageArt from '@/components/poster/PageArt';
 import { isValidLocale } from '@/lib/i18n/config';
 import { createPageMetadata } from '@/lib/metadata';
 import { experiences, pageLabels } from '@/lib/site-content';
@@ -23,38 +22,39 @@ export default async function ExperiencePage({ params }: { params: Promise<{ lan
   const { lang } = await params;
   if (!isValidLocale(lang)) notFound();
   const label = pageLabels[lang];
+  const items = experiences[lang];
 
   return (
     <div className="page-shell">
       <header className="page-heading">
-        <PageArt />
-        <p className="eyebrow">{lang === 'zh' ? '实践与研究' : 'Practice and research'}</p>
-        <h1>{label.experience}</h1>
-        <p>
-          {lang === 'zh'
-            ? '从天然产物药理、药品质量控制到药物制剂技术，持续积累跨机构、跨文化的研究经验。'
-            : 'Experience spanning natural-product pharmacology, pharmaceutical quality control, and advanced formulation technology.'}
-        </p>
+        <h1>
+          {lang === 'zh' ? (
+            <>
+              学习与
+              <wbr />
+              研究经历
+            </>
+          ) : (
+            label.experience
+          )}
+        </h1>
       </header>
 
-      <div className="stack-list">
-        {experiences[lang].map((item) => (
-          <article className="content-card" key={`${item.title}-${item.period}`}>
-            <time>{item.period}</time>
-            <h2>{item.title}</h2>
-            <p className="organization">{item.organization}</p>
-            {item.supervisor ? <p className="meta">{item.supervisor}</p> : null}
-            <p>{item.description}</p>
-            <div className="tag-list" aria-label={lang === 'zh' ? '相关技能' : 'Related skills'}>
-              {item.tags.map((tag) => (
-                <span className="tag" key={tag}>
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </article>
-        ))}
-      </div>
+      {items.length > 0 ? (
+        <div className="stack-list">
+          {items.map((item) => (
+            <article className="stack-item" key={`${item.title}-${item.period}`}>
+              <time>{item.period}</time>
+              <div className="stack-item-body">
+                <h2>{item.title}</h2>
+                <p className="organization">{item.organization}</p>
+                {item.supervisor ? <p className="meta">{item.supervisor}</p> : null}
+                <p>{item.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }
