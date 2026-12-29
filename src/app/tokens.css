@@ -1,21 +1,87 @@
 :root {
   color-scheme: dark;
-  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
-  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
-  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
-  --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
-  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
-  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(19% 0.035 232); --color-paper-2: oklch(24% 0.04 232); --color-paper-3: oklch(30% 0.045 232);
-  --color-ink: oklch(93% 0.075 96); --color-ink-2: oklch(88% 0.055 96); --color-muted: oklch(72% 0.045 228);
+
+  /* ---- Spacing scale (4/8px rhythm) ---- */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+
+  /* ---- Layout ---- */
+  --content: 1120px;
+  --gutter: 40px;
+  --gap-columns: 32px;
+  --header-height: 72px;
+
+  /* ---- Six-step type scale (+ hero display) ---- */
+  --text-sm: 0.875rem;                                /* 14px · meta, dates, nav, footer */
+  --text-md: 1rem;                                    /* 16px · body copy */
+  --text-lead: clamp(1.125rem, 0.4vw + 1rem, 1.25rem);/* 18–20px · intros & subheads */
+  --text-h3: 1.25rem;                                 /* 20px · card / item headings */
+  --text-h2: clamp(1.625rem, 1.2vw + 1.25rem, 2rem);  /* 26–32px · all section h2 */
+  --text-h1: clamp(2.25rem, 3.2vw + 1rem, 3.25rem);   /* 36–52px · inner page h1 */
+  --text-hero: clamp(2.75rem, 4.2vw, 4.5rem);         /* homepage EN poster h1 */
+  --text-hero-zh: clamp(2.5rem, 4vw, 4.25rem);        /* homepage ZH poster h1 */
+
+  /* ---- Typography ---- */
+  --font-display: var(--font-anton), 'Anton', 'Impact', sans-serif;
+  --font-body: var(--font-public-sans), 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display-zh: var(--font-anton), var(--font-hei-sc), 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body-zh: var(--font-public-sans), 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif;
+  --tracking-display: 0.01em;
+
+  /* ---- Surfaces & ink (60-30-10 dark navy / cream / vermilion) ---- */
+  --color-sky: oklch(14% 0.028 236);
+  --color-paper: oklch(19% 0.035 232);
+  --color-paper-2: oklch(24% 0.04 232);
+  --color-paper-3: oklch(30% 0.045 232);
   --color-rule: oklch(40% 0.045 232);
-  --color-accent: oklch(54% 0.205 33); --color-accent-deep: oklch(48% 0.19 33); --color-accent-text: oklch(67% 0.2 36); --color-accent-ink: oklch(95% 0.065 96);
+
+  --color-ink: oklch(93% 0.075 96);
+  --color-ink-2: oklch(88% 0.055 96);
+  --color-muted: oklch(72% 0.045 228);
+
+  /* Single accent color: vermilion red (AA >= 4.85:1 with --color-accent-ink) */
+  --color-accent: oklch(54% 0.205 33);
+  --color-accent-deep: oklch(48% 0.19 33);
+  --color-accent-text: oklch(67% 0.2 36);
+  --color-accent-ink: oklch(95% 0.065 96);
   --color-focus: oklch(67% 0.2 36);
-  --font-display: "Anton", "Impact", sans-serif; --font-body: "Public Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-outlier: var(--font-body);
-  --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-bar: 4px; --shadow-card: none;
-  --tracking-display: 0.004em; --display-weight: 400; --lh-tight: 0.9; --text-display: clamp(4.5rem, 12vw, 13rem);
+
+  /* Poster illustration palette */
+  --color-slate: oklch(56% 0.07 228);
+  --color-slate-deep: oklch(44% 0.065 230);
+  --color-star: oklch(93% 0.075 96 / 0.55);
+  --color-shade: oklch(80% 0.085 78);
+  --color-lip: oklch(74% 0.085 52);
+
+  /* ---- Geometry & rules ---- */
+  --rule-hair: 1px;
+  --rule-bar: 4px;
+  --slant: 14px;
+  --shape-slab: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur-long: 420ms;
+  --dur-rocket: 900ms;
+}
+
+@media (max-width: 1000px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 20px;
+    --header-height: 64px;
+  }
 }
