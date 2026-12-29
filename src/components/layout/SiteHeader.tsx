@@ -56,8 +56,8 @@ export default function SiteHeader({ lang }: { lang: Locale }) {
             YG
           </span>
           <span className="brand-copy">
-            <strong>{profile.name}</strong>
-            <small>{profile.chineseName}</small>
+            <strong>{zh ? profile.chineseName : profile.name}</strong>
+            <small>{zh ? profile.name : profile.chineseName}</small>
           </span>
         </Link>
 
@@ -111,32 +111,34 @@ export default function SiteHeader({ lang }: { lang: Locale }) {
         aria-hidden={!menuOpen}
         inert={!menuOpen}
       >
-        {navigation[lang].map((item) => {
-          if (item.external) {
+        <div className="mobile-nav-inner">
+          {navigation[lang].map((item) => {
+            if (item.external) {
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item.label}
+                </a>
+              );
+            }
+            const active = isActive(item.href);
             return (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
-                target="_blank"
-                rel="noreferrer"
+                aria-current={active ? 'page' : undefined}
                 onClick={() => setMenuOpen(false)}
               >
                 {item.label}
-              </a>
+              </Link>
             );
-          }
-          const active = isActive(item.href);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active ? 'page' : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              {item.label}
-            </Link>
-          );
-        })}
+          })}
+        </div>
       </nav>
     </header>
   );
