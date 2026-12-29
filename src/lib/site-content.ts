@@ -5,7 +5,7 @@ import type { Locale } from '@/lib/i18n/config';
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://yingqiu.me';
 
 // Bump when page content or metadata changes so sitemap lastmod stays current.
-export const CONTENT_UPDATED = '2026-12-27';
+export const CONTENT_UPDATED = '2026-12-29';
 
 export const profile = {
   name: 'Yuning Gu',
@@ -47,6 +47,8 @@ export const homeContent = {
     title: 'Pharmaceutical technology, from hot-melt extrusion to printed ',
     titleAccent: 'tablets',
     titleEnd: '.',
+    subhead:
+      'Yuning Gu · M2 in Pharmaceutical Sciences at Université Paris-Saclay, seeking 2027 internship & PhD.',
     intro:
       'I am an M2 student in Development of Drugs and Health Products (D2HP) at Université Paris-Saclay. My main interest is pharmaceutical technology: hot-melt extrusion and 3D printing of oral dosage forms. Earlier work in natural-product pharmacology and clinical epidemiology gave me the analytical and data skills I bring to it.',
     seekingLabel: 'Open to opportunities',
@@ -90,15 +92,16 @@ export const homeContent = {
     title: '药物制剂技术：从热熔挤出到 3D 打印',
     titleAccent: '片剂',
     titleEnd: '。',
+    subhead: '谷昱宁 · 巴黎萨克雷大学药学院硕士二年级，寻找 2027 年科研实习与博士职位。',
     intro:
-      '我现就读于巴黎萨克雷大学药学院 M2 Development of Drugs and Health Products（D2HP）项目，主要方向是药物制剂技术，包括热熔挤出和口服固体制剂的 3D 打印。此前在天然产物药理和临床流行病学方面的研究，为我打下了分析与数据方面的基础。',
+      '我现就读于巴黎萨克雷大学药学院药物与健康产品开发 M2（D2HP）项目，主要方向是药物制剂技术，包括热熔挤出和口服固体制剂的 3D 打印。此前在天然产物药理和临床流行病学方面的研究，为我打下了分析与数据方面的基础。',
     seekingLabel: '正在寻找机会',
     seekingText: '我在找 2027 年春季的 M2 科研实习，以及 2027 年秋季入学的博士职位，方向都是药物制剂技术。',
     seekingCta: '联系我',
     primaryCta: '查看研究方向',
     secondaryCta: '查看论文',
     statusLabel: '当前学术方向',
-    statusTitle: 'M2 Development of Drugs and Health Products（D2HP）',
+    statusTitle: '药物与健康产品开发 M2（D2HP）',
     statusBody: '巴黎萨克雷大学药学院',
     location: '法国巴黎萨克雷',
     focusIntro:
@@ -481,3 +484,4 @@ export const pageLabels = {
       '我在找 2027 年春季的 M2 科研实习和 2027 年秋季入学的博士职位，方向都是药物制剂技术。也欢迎聊我之前在天然产物和临床数据方面的工作。',
   },
 } satisfies Record<Locale, Record<string, string>>;
+
