@@ -256,7 +256,7 @@
 }
 
 .mobile-nav {
-  display: grid;
+  display: none;
   grid-template-rows: 0fr;
   opacity: 0;
   visibility: hidden;
@@ -373,6 +373,10 @@
 
   .menu-toggle {
     display: inline-flex;
+  }
+
+  .mobile-nav {
+    display: grid;
   }
 
   .site-footer {
